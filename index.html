@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eine kleine Frage an Aura Geck</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg1:#f3e6f7;--bg2:#fde9ef;--bg3:#fff3df;
+  --card:#fffdf9;--ink:#7a1f3d;--muted:#8a7480;--line:#ecd9e0;
+  --accent:#d81b60;--accent-ink:#fff;--soft:#fbe4ec;
+  --meme:#f4b860;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg1:#241632;--bg2:#2e1624;--bg3:#2a1d17;
+    --card:#2b1f28;--ink:#ffc2d6;--muted:#c3a6b3;--line:#4a3441;
+    --accent:#f0407f;--soft:#43263a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#241632;--bg2:#2e1624;--bg3:#2a1d17;
+  --card:#2b1f28;--ink:#ffc2d6;--muted:#c3a6b3;--line:#4a3441;
+  --accent:#f0407f;--soft:#43263a;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+  background-color:var(--bg2);overflow-x:hidden;
+}
+.card{
+  width:100%;max-width:400px;background:var(--card);border-radius:26px;
+  padding:30px 24px 26px;text-align:center;position:relative;
+  box-shadow:0 20px 50px rgba(122,31,61,.18);
+  animation:pop .5s ease both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:32px;line-height:1.15;margin:0 0 10px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 20px;line-height:1.45}
+.meme{
+  width:168px;height:168px;margin:0 auto 22px;border-radius:14px;border:3px solid var(--card);
+  background:var(--meme);position:relative;overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:86px;
+}
+.meme b{
+  position:absolute;left:0;right:0;font:800 14px/1.05 Impact,"Arial Black",sans-serif;color:#fff;
+  text-transform:uppercase;letter-spacing:.02em;
+  text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000;padding:0 6px;
+}
+.meme .t{top:6px}.meme .b{bottom:6px}
+.actions{position:relative;height:56px}
+.btn{
+  font:700 16px "Nunito",system-ui,sans-serif;border:0;border-radius:999px;cursor:pointer;
+  padding:15px 26px;background:var(--accent);color:var(--accent-ink);
+  box-shadow:0 8px 20px rgba(216,27,96,.35);transition:transform .15s,box-shadow .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line);padding:14px 18px}
+.no{
+  position:absolute;right:0;top:8px;font:600 12px "Nunito",system-ui,sans-serif;
+  background:var(--soft);color:var(--muted);border:0;border-radius:999px;padding:7px 12px;cursor:pointer;
+  transition:left .25s ease,top .25s ease;
+}
+.yes-wrap{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.step{display:none}.step.on{display:block;animation:pop .45s ease both}
+.icon{width:42px;height:42px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 12px}
+.field{text-align:left;margin-bottom:14px}
+.label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:6px}
+.box{border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-weight:600;display:flex;gap:10px;align-items:center}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{
+  font:700 15px "Nunito",system-ui,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);
+  border-radius:12px;padding:12px 0;cursor:pointer;
+}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;gap:10px;margin-top:6px}
+.row .btn{flex:1}.row .ghost{flex:0 0 auto}
+.summary{background:var(--soft);border-radius:16px;padding:6px 16px;margin:0 0 18px;text-align:left}
+.summary div{display:flex;gap:12px;align-items:center;padding:11px 0;font-weight:600}
+.summary div+div{border-top:1px solid var(--line)}
+.summary span{width:22px;text-align:center}
+.love{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;margin:16px 0 2px}
+.tiny{color:var(--muted);font-size:13px;margin:0 0 14px}
+.food{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.fd{font:700 13px "Nunito",system-ui,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:12px 4px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center}
+.fd i{font-style:normal;font-size:20px}
+.fd.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main class="card">
+
+  <section class="step on" id="s1">
+    <p class="eyebrow">Eine kleine Frage an Aura Geck</p>
+    <h1>Gehst du mit mir aus?</h1>
+    <p class="sub">Lass dir Zeit. Es gibt wirklich nur eine richtige Antwort.</p>
+    <div class="meme" aria-hidden="true"><b class="t">Ich warte darauf,</b>🐱<b class="b">dass du „Ja“ drückst</b></div>
+    <div class="actions" id="actions">
+      <div class="yes-wrap"><button class="btn" id="yes">♥ Ja, sehr gern</button></div>
+      <button class="no" id="no">Nein</button>
+    </div>
+  </section>
+
+  <section class="step" id="s2">
+    <p class="eyebrow">Schritt 1 von 2</p>
+    <div class="icon">🗓️</div>
+    <h1>Wann passt es dir?</h1>
+    <p class="sub">Den Tag habe ich schon ausgesucht. Such dir die Uhrzeit aus.</p>
+    <div class="field"><div class="label">Tag</div><div class="box"><span>📅</span>Samstag, 5. Dezember</div></div>
+    <div class="field">
+      <div class="label">Uhrzeit</div>
+      <div class="chips" id="chips">
+        <button class="chip sel" data-t="17:00">17:00</button>
+        <button class="chip" data-t="17:30">17:30</button>
+        <button class="chip" data-t="18:00">18:00</button>
+        <button class="chip" data-t="19:00">19:00</button>
+        <button class="chip" data-t="20:00">20:00</button>
+        <button class="chip" data-t="21:00">21:00</button>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="back">← Zurück</button>
+      <button class="btn" id="go">Weiter: das Essen →</button>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <p class="eyebrow">Schritt 2 von 2</p>
+    <div class="icon">🍴</div>
+    <h1>Was sollen wir essen?</h1>
+    <p class="sub">Die wichtigste Entscheidung des Abends. Wähle weise.</p>
+    <div class="food" id="food">
+      <button class="fd" data-f="Italienisch" data-i="🍝"><i>🍝</i>Italienisch</button>
+      <button class="fd" data-f="Sushi" data-i="🍣"><i>🍣</i>Sushi</button>
+      <button class="fd" data-f="Pizza" data-i="🍕"><i>🍕</i>Pizza</button>
+      <button class="fd" data-f="Tacos" data-i="🌮"><i>🌮</i>Tacos</button>
+      <button class="fd" data-f="Burger" data-i="🍔"><i>🍔</i>Burger</button>
+      <button class="fd sel" data-f="Ramen" data-i="🍜"><i>🍜</i>Ramen</button>
+      <button class="fd" data-f="Brunch" data-i="🥞"><i>🥞</i>Brunch</button>
+      <button class="fd" data-f="Dessert zuerst" data-i="🍰"><i>🍰</i>Dessert zuerst</button>
+      <button class="fd" data-f="Du entscheidest" data-i="💗"><i>💗</i>Du entscheidest</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="back2">← Zurück</button>
+      <button class="btn" id="done">Es ist ein Date ♥</button>
+    </div>
+  </section>
+
+  <section class="step" id="s4">
+    <h1>Es ist ein Date! 🌹</h1>
+    <div class="summary">
+      <div><span>🗓️</span>Samstag, 5. Dezember</div>
+      <div><span>🕗</span><em style="font-style:normal" id="outTime">17:00 Uhr</em></div>
+      <div><span id="outFoodIcon">🍜</span><em style="font-style:normal" id="outFood">Ramen</em></div>
+    </div>
+    <div class="meme" aria-hidden="true" style="background:#e8a45c"><b class="t">Sie sagten,</b>🐶<b class="b">bester Tag aller Zeiten</b></div>
+    <p class="love">Ich freu mich auf dich, Aura Geck.</p>
+    <p class="tiny">Ich hol dich ab. Bis Samstag!</p>
+    <button class="btn ghost" id="change">Plan ändern</button>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var steps=["s1","s2","s3","s4"];
+  function show(id){steps.forEach(function(s){$(s).classList.toggle("on",s===id)})}
+
+  // Dodging "Nein" button
+  var no=$("no"),box=$("actions"),tries=0;
+  var labels=["Nochmal versuchen","Knapp daneben","Ups","Na, na …","Wirklich?"];
+  function dodge(e){
+    if(e&&e.preventDefault)e.preventDefault();
+    var w=box.clientWidth-no.offsetWidth,h=36;
+    no.style.right="auto";
+    no.style.left=Math.max(0,Math.random()*w)+"px";
+    no.style.top=(Math.random()<.5?-6:h)+"px";
+    no.textContent=labels[tries++%labels.length];
+  }
+  no.addEventListener("pointerenter",dodge);
+  no.addEventListener("pointerdown",dodge);
+  no.addEventListener("click",dodge);
+
+  // Confetti
+  var cv=$("fx"),cx=cv.getContext("2d"),parts=[],raf=0;
+  function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+  addEventListener("resize",size);size();
+  function burst(){
+    var cols=["#d81b60","#f06292","#ffb74d","#ba68c8","#ffd54f","#ff8a80"];
+    for(var i=0;i<150;i++){
+      parts.push({x:cv.width/2,y:cv.height*.4,vx:(Math.random()-.5)*16*devicePixelRatio,
+        vy:(-Math.random()*14-4)*devicePixelRatio,s:(4+Math.random()*6)*devicePixelRatio,
+        c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:140+Math.random()*60});
+    }
+    if(!raf)tick();
+  }
+  function tick(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(function(p){return p.life>0&&p.y<cv.height+40});
+    parts.forEach(function(p){
+      p.vy+=.35*devicePixelRatio;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
+      cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore();
+    });
+    raf=parts.length?requestAnimationFrame(tick):0;
+    if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+  }
+
+  var time="17:00";
+  $("yes").addEventListener("click",function(){burst();show("s2")});
+  $("chips").addEventListener("click",function(e){
+    var b=e.target.closest(".chip");if(!b)return;
+    time=b.dataset.t;
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.toggle("sel",c===b)});
+  });
+  $("back").addEventListener("click",function(){show("s1")});
+  var food="Ramen",foodIcon="🍜";
+  $("food").addEventListener("click",function(e){
+    var b=e.target.closest(".fd");if(!b)return;
+    food=b.dataset.f;foodIcon=b.dataset.i;
+    Array.prototype.forEach.call(document.querySelectorAll(".fd"),function(c){c.classList.toggle("sel",c===b)});
+  });
+  $("go").addEventListener("click",function(){show("s3")});
+  $("back2").addEventListener("click",function(){show("s2")});
+  $("done").addEventListener("click",function(){
+    $("outTime").textContent=time+" Uhr";
+    $("outFood").textContent=food;$("outFoodIcon").textContent=foodIcon;
+    show("s4");burst();
+  });
+  $("change").addEventListener("click",function(){show("s2")});
+})();
+</script>
+</body>
+</html>
